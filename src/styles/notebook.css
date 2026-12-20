@@ -1,0 +1,671 @@
+:root {
+  color-scheme: light;
+  --ink: #3a2a1c;
+  --ink-soft: #6b4a2c;
+  --heading: #4a2415;
+  --red: #97331f;
+  --paper: #ead7a8;
+  --leather: #5a2f1c;
+  --serif: "Young Serif", Georgia, serif;
+  --typewriter: "Special Elite", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background:
+    url("../../assets/textures/wood.svg") center / cover,
+    linear-gradient(#7d4c2b, #5d351d);
+  color: var(--ink);
+  font: 16px/1.5 var(--typewriter);
+}
+
+/* Darker towards the edges of the desk, like lamplight */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #ffdf9c33,
+    transparent 45%,
+    #1a0b04a6 100%
+  );
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #d98a3a;
+  outline-offset: 3px;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.desk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 22px 12px;
+}
+
+/* ---------- The book ---------- */
+
+.book {
+  position: relative;
+  z-index: 1;
+  width: max(960px, min(1160px, 94vw, calc((100vh - 110px) * 1.42)));
+  aspect-ratio: 1.0143;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background:
+    url("../../assets/textures/leather.svg"),
+    linear-gradient(
+      90deg,
+      #33190f,
+      #5a2f1c 3%,
+      #4c2616 48%,
+      #2b130b 50%,
+      #4c2616 52%,
+      #5a2f1c 97%,
+      #33190f
+    );
+  box-shadow:
+    0 30px 50px #1507008c,
+    0 5px 0 #1f0d06;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed #b98a50;
+  border-radius: 9px;
+  opacity: 0.55;
+}
+
+.brass {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px 0 0 0;
+  background: linear-gradient(
+    135deg,
+    #f0d48a,
+    #a97c34 45%,
+    #d9b563 60%,
+    #7c571f
+  );
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.brass:nth-of-type(1) {
+  top: 0;
+  left: 0;
+}
+
+.brass:nth-of-type(2) {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.brass:nth-of-type(3) {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.brass:nth-of-type(4) {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1);
+}
+
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  perspective: 2400px;
+}
+
+/* Edges of the pages underneath */
+.spread::before,
+.spread::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: -4px;
+  width: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #dcc48e 0 2px,
+    #8f6d3a 2px 3px
+  );
+}
+
+.spread::before {
+  left: -9px;
+  border-radius: 5px 0 0 5px;
+}
+
+.spread::after {
+  right: -9px;
+  border-radius: 0 5px 5px 0;
+}
+
+.slot {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- A page ---------- */
+
+.page {
+  container-type: inline-size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    url("../../assets/textures/specks.svg") center / 100% 100%,
+    url("../../assets/textures/stains.svg") center / 100% 100%,
+    url("../../assets/textures/grain.svg"),
+    var(--paper);
+}
+
+.page.left {
+  border-radius: 5px 0 0 5px;
+}
+
+.page.right {
+  border-radius: 0 5px 5px 0;
+}
+
+/* Shadow in the fold and darker outer edges */
+.page::after {
+  --to-edge: 90deg;
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      var(--to-edge),
+      #3d1f0a80,
+      #3d1f0a24 7%,
+      transparent 20%,
+      transparent 90%,
+      #7a4a1859
+    ),
+    linear-gradient(#7a4a1840, transparent 9%, transparent 90%, #7a4a1859);
+}
+
+.page.left::after {
+  --to-edge: 270deg;
+}
+
+/* --line is the height of one ruled line. All text sits on it. */
+.lines {
+  --line: max(30px, 7.2cqw);
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--line) * 1.5) 9cqw 0;
+  font-size: max(16px, 3.95cqw);
+  line-height: var(--line);
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--line) - 1.5px),
+      #8a6f4a73 calc(var(--line) - 1.5px) var(--line)
+    )
+    0 calc(var(--line) * 2.32) / 100% calc(var(--line) * 21) no-repeat;
+}
+
+.lines h1,
+.lines h2,
+.lines h3 {
+  font-family: var(--serif);
+}
+
+.lines h1,
+.lines h2 {
+  color: var(--heading);
+  line-height: calc(var(--line) * 2);
+}
+
+.lines h1 {
+  font-size: max(42px, 10.4cqw);
+}
+
+.lines h2 {
+  font-size: max(28px, 6.6cqw);
+  letter-spacing: -0.01em;
+}
+
+.lines h3 {
+  color: var(--red);
+  font-size: max(20px, 4.6cqw);
+}
+
+/* The typewriter font sits high, so nudge it down onto the line */
+.lines p,
+.lines li,
+.links,
+.contents button {
+  padding-top: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.lines .gap {
+  margin-top: var(--line);
+}
+
+.heading-space {
+  height: calc(var(--line) * 2);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.page-number {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--line) * 0.45);
+  left: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 22px;
+}
+
+.links a {
+  position: relative;
+  text-underline-offset: 0.2em;
+}
+
+/* Larger touch area */
+.links a::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.contents button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  height: var(--line);
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  border: 0;
+  background: none;
+  line-height: var(--line);
+  text-align: left;
+}
+
+.contents span {
+  white-space: nowrap;
+}
+
+.contents i {
+  flex: 1;
+  border-bottom: 2px dotted #80623c;
+}
+
+.contents button:hover span {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+/* ---------- Things stuck to the pages ---------- */
+
+.photo {
+  position: relative;
+  margin: calc(var(--line) * 0.4) auto calc(var(--line) * 0.6);
+  padding: 10px;
+  background: #efe1bd;
+  box-shadow: 0 4px 9px #2d150680;
+}
+
+.photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: #d8b868d9;
+  box-shadow: 0 1px 2px #5a3a1433;
+  transform: rotate(-3deg);
+}
+
+.photo img,
+.photo svg {
+  width: 100%;
+  height: calc(var(--line) * 7 - 20px);
+  object-fit: cover;
+  object-position: left top;
+}
+
+.portrait {
+  width: calc(var(--line) * 10);
+}
+
+.portrait img {
+  height: calc(var(--line) * 10 - 20px);
+}
+
+.tilt-left {
+  transform: rotate(-1.3deg);
+}
+
+.tilt-right {
+  transform: rotate(1.3deg);
+}
+
+.ink-stamp {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 5px 9px 2px;
+  border: 3px double var(--red);
+  border-radius: 3px;
+  color: var(--red);
+  font-size: 0.86em;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.85;
+  transform: rotate(-4deg);
+}
+
+.cup-ring {
+  position: absolute;
+  right: 11cqw;
+  bottom: 22cqw;
+  width: 34cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 57%,
+    #6b36124d 59%,
+    #6b361226 63%,
+    #6b361259 66%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.postage {
+  position: absolute;
+  right: 9cqw;
+  bottom: 20cqw;
+  width: 52cqw;
+  max-width: 270px;
+  pointer-events: none;
+}
+
+.inside-cover {
+  display: grid;
+  place-items: center;
+  background:
+    url("../../assets/textures/grain.svg"),
+    repeating-linear-gradient(
+      45deg,
+      #e0b98a38 0 2px,
+      transparent 2px 22px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      #e0b98a38 0 2px,
+      transparent 2px 22px
+    ),
+    #8e4233;
+}
+
+.name-plate {
+  padding: 30px 38px;
+  border: 2px solid var(--leather);
+  border-radius: 6px;
+  outline: 1px solid var(--leather);
+  outline-offset: -8px;
+  background:
+    url("../../assets/textures/grain.svg"),
+    var(--paper);
+  box-shadow: 0 3px 8px #2d150680;
+  font-size: 17px;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+.name-plate b {
+  display: block;
+  color: var(--heading);
+  font: 400 31px/1.3 var(--serif);
+}
+
+/* ---------- Turning pages ---------- */
+
+.corner {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 5px 0;
+  background: linear-gradient(
+    315deg,
+    var(--leather) 49%,
+    #b8985c 50%,
+    #f2e2b6 74%
+  );
+  box-shadow: -3px -3px 7px #3d1f0a4d;
+  transition:
+    width 0.2s,
+    height 0.2s;
+}
+
+.corner:hover {
+  width: 74px;
+  height: 74px;
+}
+
+.leaf {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.leaf > .page {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.leaf > .back {
+  transform: rotateY(180deg);
+}
+
+.forward {
+  left: 50%;
+  transform-origin: 0 50%;
+  animation: turn-forward 0.85s cubic-bezier(0.45, 0.05, 0.4, 1) forwards;
+}
+
+.backward {
+  left: 0;
+  transform-origin: 100% 50%;
+  animation: turn-backward 0.85s cubic-bezier(0.45, 0.05, 0.4, 1) forwards;
+}
+
+@keyframes turn-forward {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes turn-backward {
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes lift-page {
+  to {
+    transform: rotateY(-110deg);
+  }
+}
+
+.controls {
+  position: sticky;
+  z-index: 1;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 4px 18px 0;
+  border: 0;
+  border-radius: 3px;
+  background: #e3cd98;
+  box-shadow:
+    0 3px 0 #8f6d3a,
+    0 6px 10px #15070080;
+}
+
+.controls button:hover {
+  background: #f2e2b6;
+}
+
+.controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- One page at a time: phones and upright tablets ---------- */
+
+.single .book {
+  width: min(580px, 100%);
+  height: calc(1.4 * max(660px, min(800px, 100vh - 110px)));
+  aspect-ratio: auto;
+  padding: 10px 14px 12px 10px;
+}
+
+.single .spread {
+  grid-template-columns: 1fr;
+}
+
+.single .spread::before {
+  display: none;
+}
+
+.single .leaf {
+  left: 0;
+  width: 100%;
+  transform-origin: 0 50%;
+}
+
+.single .forward {
+  animation: lift-page 0.6s ease-in forwards;
+}
+
+.single .backward {
+  animation: lift-page 0.6s ease-out reverse forwards;
+}
+
+@media (max-width: 480px) {
+  .lines {
+    --line: 31px;
+    padding: 34px 22px 0;
+    font-size: 17px;
+    background-position: 0 63px;
+    background-size: 100% calc(var(--line) * 26);
+  }
+
+  .lines h2 {
+    font-size: 26px;
+  }
+
+  .photo img,
+  .photo svg {
+    height: calc(var(--line) * 6 - 20px);
+  }
+
+  .portrait {
+    width: auto;
+  }
+
+  .portrait img {
+    height: auto;
+  }
+
+  .cup-ring {
+    bottom: 110px;
+  }
+
+  .postage {
+    bottom: 100px;
+  }
+
+  .corner {
+    width: 48px;
+    height: 48px;
+  }
+}

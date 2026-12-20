@@ -7,6 +7,26 @@
     {
       "source": "/portfolio/",
       "destination": "/"
+    },
+    {
+      "source": "/about",
+      "destination": "/"
+    },
+    {
+      "source": "/projects",
+      "destination": "/"
+    },
+    {
+      "source": "/mini",
+      "destination": "/"
+    },
+    {
+      "source": "/skill",
+      "destination": "/"
+    },
+    {
+      "source": "/contact",
+      "destination": "/"
     }
   ]
 }
